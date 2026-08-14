@@ -1,0 +1,29 @@
+# ===== 构建产物 =====
+build/
+dist/
+*.exe
+*.apk
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ===== 安卓构建缓存 =====
+.gradle/
+.idea/
+.kotlin/
+local.properties
+
+# ===== 下载内容（侵权内容，严禁提交）=====
+*.webp
+*.jpg
+*.jpeg
+downloads/
+漫画/
+comic_*/
+113_comic_*/
+logs/
+
+# ===== 系统 / IDE =====
+.DS_Store
+Thumbs.db
+*.log
