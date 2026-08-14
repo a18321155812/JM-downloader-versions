@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jmcomic Web 下载器 v3.0</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- 侧边栏 -->
+        <aside id="sidebar">
+            <div class="logo">
+                <h1>🎨 Jmcomic</h1>
+                <p>Web 下载器 v3.0</p>
+            </div>
+
+            <nav>
+                <a href="#download" class="nav-item active" data-page="download">
+                    <span>📥</span> 下载任务
+                </a>
+                <a href="#history" class="nav-item" data-page="history">
+                    <span>📊</span> 下载历史
+                </a>
+                <a href="#files" class="nav-item" data-page="files">
+                    <span>📂</span> 文件浏览
+                </a>
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <span>⚙️</span> 设置
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">就绪</span>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main id="main">
+            <!-- 下载任务页 -->
+            <section id="page-download" class="page active">
+                <h2>📥 下载任务</h2>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label>JM ID <span class="hint">（多个用空格分隔，p前缀=章节ID）</span></label>
+                        <div class="input-row">
+                            <input type="text" id="idInput" placeholder="例如: 123456 p789012"
+                                   autocomplete="off">
+                            <button id="btnStart" class="btn btn-primary">🚀 开始下载</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>识别方式</label>
+                            <select id="idType">
+                                <option value="auto">自动识别</option>
+                                <option value="album">仅相册</option>
+                                <option value="photo">仅章节</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-grow">
+                            <label>下载目录（可选）</label>
+                            <input type="text" id="downloadDir" placeholder="留空使用默认目录">
+                        </div>
+                        <div class="form-group flex-grow">
+                            <label>配置文件（可选）</label>
+                            <input type="text" id="configPath" placeholder="留空使用默认配置，或输入YAML路径">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 活动任务 -->
+                <h3>📋 活动任务</h3>
+                <div id="taskList">
+                    <div class="empty-state">暂无下载任务</div>
+                </div>
+            </section>
+
+            <!-- 下载历史页 -->
+            <section id="page-history" class="page">
+                <h2>📊 下载历史</h2>
+                <div class="card">
+                    <div id="historyContent">
+                        <div class="empty-state">暂无下载记录</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文件浏览页 -->
+            <section id="page-files" class="page">
+                <h2>📂 文件浏览</h2>
+                <div class="card">
+                    <div class="toolbar">
+                        <button id="btnRefreshFiles" class="btn">🔄 刷新</button>
+                        <button id="btnOpenFolder" class="btn">📂 打开文件夹</button>
+                    </div>
+                    <div id="fileList">
+                        <div class="empty-state">点击刷新加载文件列表</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 设置页 -->
+            <section id="page-settings" class="page">
+                <h2>⚙️ 设置</h2>
+                <div class="card">
+                    <div id="sysInfo">
+                        <div class="empty-state">加载中...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 实时日志 -->
+            <section id="logSection">
+                <div class="log-header">
+                    <h3>📝 实时日志</h3>
+                    <button id="btnClearLog" class="btn btn-sm">清空</button>
+                </div>
+                <div id="logBox">
+                    <div class="log-empty">等待任务开始...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 进度弹窗 -->
+    <div id="progressOverlay" style="display:none">
+        <div class="progress-card">
+            <h3 id="progressTitle">下载中...</h3>
+            <p id="progressDetail"></p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width:0%"></div>
+            </div>
+            <p id="progressPercent">0%</p>
+            <p id="progressSpeed"></p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

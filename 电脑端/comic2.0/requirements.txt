@@ -1,0 +1,23 @@
+# ============================================
+# Jmcomic 下载器 - 依赖清单
+# ============================================
+
+# 核心依赖（所有版本都需要）
+PyYAML>=6.0
+requests>=2.28
+beautifulsoup4>=4.11
+Pillow>=9.0
+curl_cffi>=0.5
+
+# Tkinter 增强版（Python 自带 tkinter，无需额外安装）
+
+# Web 版依赖
+flask>=3.0
+flask-socketio>=5.3
+python-socketio>=5.11
+
+# PySide6 版依赖
+PySide6>=6.5
+
+# 打包工具
+pyinstaller>=6.0
